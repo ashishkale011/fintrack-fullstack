@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FinTrack - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <div class="sidebar" id="sidebar">
+        <a href="javascript:void(0)" class="closebtn" id="close-sidebar">&times;</a>
+        <a href="index.html" class="sidebar-link active">Dashboard</a>
+        <a href="add-expense.html" class="sidebar-link">Add Expense</a>
+        <a href="#" id="open-budget-modal" class="sidebar-link">Set Budget</a>
+        <a href="login.html" id="sidebar-logout" class="sidebar-link">Logout</a>
+    </div>
+    <div class="top-bar">
+        <span id="menu-btn" class="menu-icon">&#9776;</span>
+        <span class="logo">💼</span>
+        <span class="app-title">FinTrack</span>
+        <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+        </label>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+    </div>
+    <h2 id="greeting">Good Morning, User! <span id="greet-emoji">☀️</span></h2>
+    <p class="subtitle">Spend smart today for a richer tomorrow!</p>
+    <div class="dashboard-main">
+        <div class="dashboard-left">
+            <div class="dashboard-cards">
+                <div class="card card-green">
+                    <div>Total Balance</div>
+                    <div id="total-balance">₹0</div>
+                </div>
+                <div class="card card-red">
+                    <div>Expenses</div>
+                    <div id="total-expenses">₹0</div>
+                </div>
+            </div>
+            <div class="card card-yellow">
+                <div>Budget <span id="budget-percent">0%</span></div>
+                <div id="budget-status">₹0 Left</div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar" id="budget-bar" style="width: 0%"></div>
+                </div>
+            </div>
+            <button onclick="window.location='add-expense.html'" class="btn btn-green" style="margin-top:20px;">+ Add Expense</button>
+            <h3>Expense History</h3>
+            <div class="filter-bar">
+                <input type="text" id="search-expense" placeholder="Search..." />
+                <select id="filter-category">
+                    <option value="">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="date" id="filter-date" placeholder="Date" />
+            </div>
+            <table class="expense-table">
+                <thead>
+                <tr>
+                    <th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="expense-list"></tbody>
+            </table>
+        </div>
+        <div class="dashboard-right">
+            <!-- Chart period switcher -->
+            <div class="chart-period-switcher">
+                <button class="period-btn active" id="day-btn">Day</button>
+                <button class="period-btn" id="week-btn">Week</button>
+                <button class="period-btn" id="year-btn">Year</button>
+            </div>
+            <!-- Chart type switcher -->
+            <div class="chart-switcher">
+                <button class="chart-btn active" id="pie-btn">Pie</button>
+                <button class="chart-btn" id="bar-btn">Bar</button>
+                <button class="chart-btn" id="line-btn">Line</button>
+            </div>
+            <div class="trend-card">
+                <h2>Trend</h2>
+                <div class="trend-subtitle">Expenses over Days/Weeks/Years</div>
+                <canvas id="expenseChart" width="250" height="200"></canvas>
+            </div>
+            <div class="chart-legend">
+                <span style="color:#16a34a;">■ Food</span>
+                <span style="color:#dc2626;">■ Travel</span>
+                <span style="color:#fbbf24;">■ Shopping</span>
+                <span style="color:#6366f1;">■ Other</span>
+            </div>
+        </div>
+    </div>
+    <div id="budget-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-budget-modal">&times;</span>
+            <h3>Set Monthly Budget</h3>
+            <form id="budget-form">
+                <input type="number" id="budget-input" placeholder="Enter budget (₹)" required min="1">
+                <button type="submit" class="btn btn-green" style="margin-top:10px;">Save</button>
+            </form>
+            <div id="budget-message"></div>
+        </div>
+    </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
